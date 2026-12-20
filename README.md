@@ -1,14 +1,14 @@
-# VPA — Voice Personal Assistant
+VPA — Voice Personal Assistant
 
 A multilingual voice-first assistant for English, Hindi and Tamil, originally developed as a 2024 college mini-project and redesigned as a modern local web application in 2026. VPA records speech in the browser, converts it into an editable transcript, generates context-aware responses, and can read replies aloud.
 
-## Workspace preview
+1) Workspace preview
 
 ![VPA desktop workspace](docs/workspace.png)
 
 The screenshot shows the local app before a Gemini key is configured.
 
-## Features
+2) Features
 
 - Microphone recording with real-time audio level meter, timer, stop/cancel controls and audio-file upload.
 - English, Hindi, Tamil and automatic language selection; audio is transcribed directly rather than running English-only speech recognition first. Native scripts and code-switching are encouraged.
@@ -19,18 +19,16 @@ The screenshot shows the local app before a Gemini key is configured.
 - Responsive, accessible interface, input validation, clear error states, bounded audio size, request timeouts and a labeled key-free preview.
 - Local-only server, no API key embedded in the frontend, automated tests and GitHub Actions CI.
 
-## Tech stack
+3) Tech stack
 
-| Layer | Technology |
-| --- | --- |
-| Frontend | React 18, TypeScript, Vite, CSS, Lucide React |
-| Recording | MediaRecorder, Web Audio API |
-| Backend | Node.js 22+ and Express 5 |
-| AI | Gemini Interactions REST API, Flash-Lite for transcription/chat and Flash-Lite TTS for spoken responses |
-| Storage | Browser localStorage (text only); audio kept in memory |
-| Tests | Node.js built-in test runner |
+| Frontend :React 18, TypeScript, Vite, CSS, Lucide React |
+| Recording :MediaRecorder, Web Audio API |
+| Backend :Node.js 22+ and Express 5 |
+| AI :Gemini Interactions REST API, Flash-Lite for transcription/chat and Flash-Lite TTS for spoken responses |
+| Storage :Browser localStorage (text only); audio kept in memory |
+| Tests :Node.js built-in test runner |
 
-## Quick start (Windows / VS Code)
+4) Quick start (Windows / VS Code)
 
 Node.js 22 or 24 LTS is recommended. No Python, Streamlit, PortAudio, pipwin or PyAudio is required in this redesigned version.
 
@@ -63,7 +61,7 @@ Open http://localhost:5173 in Chrome or Edge. Allow microphone access when promp
 
 To use without creating an API key, run npm run dev, open Settings and enable preview responses. This mode is deliberately limited to fixed example text and microphone recording/playback; it does not simulate live transcription or pretend to generate AI answers.
 
-## Usage
+5) Usage
 
 1. Pick Auto-detect, English, Hindi or Tamil.
 2. Click the microphone, speak for up to 60 seconds and click Stop (or upload a compatible audio file up to 6 MB).
@@ -82,7 +80,7 @@ Try these example phrases:
 
 Accuracy varies with accent, audio quality, background noise, code-switching and model availability. Manual selection and editable transcripts improve control but do not guarantee correct recognition. Review important outputs.
 
-## Architecture
+6) Architecture
 
 ```text
 Browser microphone / audio upload
@@ -119,7 +117,7 @@ VPA/
 └── README.md
 ```
 
-## Gemini and free tier
+7) Gemini and free tier
 
 The default text/audio model is Gemini 3.5 Flash-Lite. The optional cloud speech model uses Gemini 3.8 Flash-Lite TTS. Both are configurable in .env; see [model list](https://aistudio.google.com/docs/models), [pricing](https://aistudio.google.com/docs/pricing), [audio input](https://aistudio.google.com/docs/audio) and [speech generation](https://aistudio.google.com/docs/speech-generation) for current access and quotas.
 
@@ -127,7 +125,7 @@ Free-tier availability is account/project and model dependent. This project does
 
 Privacy: audio and chat text are sent to Google to generate results. The requests set store:false for stateless interactions; Google may still process or retain data under its own terms and may use free-tier content to improve products. Avoid sensitive information. Local chat history persists in this browser until cleared; audio is not written to disk by VPA. Device speech providers may have their own data-handling policies.
 
-## Test and build
+8) Test and build
 
 ```powershell
 npm test
@@ -146,27 +144,12 @@ Manual verification:
 - Export a conversation, reload the page, and clear history.
 - Check a narrow mobile viewport and keyboard controls.
 
-## Publish to GitHub (source only)
 
-Create an empty public repository named VPA, without a generated README. From the project folder:
-
-```powershell
-git init
-git add .
-git status
-git commit -m "Modernize VPA multilingual voice personal assistant"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/VPA.git
-git push -u origin main
-```
-
-Before committing, confirm .env and node_modules are **not** staged. If GitHub authenticates with a different account, sign in to the repository owner account with GitHub CLI or Git Credential Manager. No hosting is required; reviewers can clone and run this locally using their own eligible key.
-
-## What changed from the 2024 mini-project?
+9) What changed from the 2024 mini-project?
 
 The original Python/Streamlit app used a fixed five-second recording, English-first recognition, text language detection, and local MP3 playback. The redesigned application replaces that pipeline with variable-length browser recording, direct multilingual audio analysis, editable transcripts, explicit language choice, natural-language responses, secure server-side API calls, conversation context and multilingual speech. It also adds structured error handling, tests and a polished responsive interface.
 
-## Limitations and future improvements
+10) Limitations and future improvements
 
 - Internet access and an eligible API key are required for real AI operations; no always-listening or background monitoring.
 - This is a turn-based assistant, not real-time duplex streaming.
